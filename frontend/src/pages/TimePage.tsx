@@ -291,7 +291,6 @@ export const TimePage: React.FC = () => {
       <TimeLoggerModal
         isOpen={isLoggerOpen}
         initialEntry={entryToEdit}
-        categories={categoryOptions}
         onClose={() => {
           setIsLoggerOpen(false);
           setEntryToEdit(null);

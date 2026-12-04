@@ -56,7 +56,6 @@ interface TimeLoggerModalProps {
   onLogged: () => void;
   initialDate?: string;
   initialEntry?: TimeLoggerInitialEntry | null;
-  categories?: string[];
 }
 
 export const TimeLoggerModal: React.FC<TimeLoggerModalProps> = ({
@@ -65,11 +64,11 @@ export const TimeLoggerModal: React.FC<TimeLoggerModalProps> = ({
   onLogged,
   initialDate,
   initialEntry,
-  categories = [],
 }) => {
   const [date, setDate] = useState("");
   const [name, setName] = useState("");
   const [category, setCategory] = useState("General");
+  const [savedCategories, setSavedCategories] = useState<string[]>(["General"]);
   const [customCategory, setCustomCategory] = useState(false);
   const [customCategoryName, setCustomCategoryName] = useState("");
   const [startTime, setStartTime] = useState("02:00 PM");
@@ -79,19 +78,46 @@ export const TimeLoggerModal: React.FC<TimeLoggerModalProps> = ({
 
   useEffect(() => {
     if (!isOpen) return;
+    let isCurrent = true;
+
     setDate(initialEntry?.date || initialDate || new Date().toISOString().split("T")[0]);
     setName(initialEntry?.name || "");
     setCategory(initialEntry?.category || "General");
+    setSavedCategories(["General"]);
     setCustomCategoryName("");
     setStartTime(initialEntry?.startTime ? formatTime12(initialEntry.startTime) : "");
     setEndTime(initialEntry?.endTime ? formatTime12(initialEntry.endTime) : "");
     setCustomCategory(false);
     setErrorMsg(null);
+
+    const fetchCategories = async () => {
+      try {
+        const response = await api.get("/time-entries");
+        if (!response.data.success) {
+          throw new Error("Time entries could not be loaded.");
+        }
+        if (!isCurrent) return;
+
+        const entries: Array<{ category: string }> = response.data.entries;
+        setSavedCategories(
+          Array.from(new Set(["General", ...entries.map((entry) => entry.category)])),
+        );
+      } catch (err) {
+        if (!isCurrent) return;
+        console.error("Failed to load time entry categories", err);
+        setErrorMsg("Could not load saved categories. You can still add a category.");
+      }
+    };
+
+    void fetchCategories();
+    return () => {
+      isCurrent = false;
+    };
   }, [initialDate, initialEntry, isOpen]);
 
   if (!isOpen) return null;
 
-  const categoryOptions = Array.from(new Set(["General", ...categories, category]));
+  const categoryOptions = Array.from(new Set(["General", ...savedCategories, category]));
   const durationMin = calculateDuration(startTime, endTime);
 
   const handleSubmit = async (e: React.FormEvent) => {
