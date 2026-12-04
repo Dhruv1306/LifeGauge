@@ -56,7 +56,11 @@ async function fetchDayMetrics(
 
   // Fetch active habits and logs for this date
   const habits = await prisma.habit.findMany({
-    where: { userId, isActive: true },
+    where: {
+      userId,
+      isActive: true,
+      OR: [{ endDate: null }, { endDate: { gte: dateStr } }],
+    },
     include: {
       logs: {
         where: { date: dateStr },
