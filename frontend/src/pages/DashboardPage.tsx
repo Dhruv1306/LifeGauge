@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { api } from "../api/client";
 import { Navbar } from "../components/common/Navbar";
+import { AppFooter } from "../components/common/AppFooter";
 import { ScoreGauges } from "../components/dashboard/ScoreGauges";
 import { HabitMatrix } from "../components/charts/HabitMatrix";
 import { StockMomentum } from "../components/charts/StockMomentum";
@@ -58,7 +59,7 @@ export const DashboardPage: React.FC = () => {
   const isToday = selectedDate === new Date().toISOString().split("T")[0];
 
   return (
-    <div className="min-h-screen bg-olive-50 dark:bg-slate-950 pb-16 transition-colors duration-200">
+    <div className="min-h-screen bg-olive-50 dark:bg-slate-950 transition-colors duration-200">
       <Navbar />
 
       <main className="mx-auto max-w-6xl px-3 sm:px-6 lg:px-8 pt-4 sm:pt-6 space-y-4 sm:space-y-6">
@@ -152,6 +153,8 @@ export const DashboardPage: React.FC = () => {
           <TimeDistribution refreshTrigger={refreshKey} />
         </div>
       </main>
+
+      <AppFooter />
 
       {/* Modals */}
       <TimeLoggerModal

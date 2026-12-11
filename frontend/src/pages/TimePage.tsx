@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { api } from "../api/client";
 import { Navbar } from "../components/common/Navbar";
+import { AppFooter } from "../components/common/AppFooter";
 import { TimeLoggerModal } from "../components/dashboard/TimeLoggerModal";
 import { TimeDistribution } from "../components/charts/TimeDistribution";
 import { WindowDialogUpdation } from "../components/common/WindowDialogUpdation";
@@ -136,7 +137,7 @@ export const TimePage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 pb-16">
+    <div className="min-h-screen bg-slate-950">
       <Navbar />
 
       <main className="mx-auto max-w-6xl px-3 sm:px-6 lg:px-8 pt-4 sm:pt-6 space-y-4 sm:space-y-6">
@@ -286,6 +287,8 @@ export const TimePage: React.FC = () => {
           </div>
         </div>
       </main>
+
+      <AppFooter />
 
       {/* Productivity Logger Modal */}
       <TimeLoggerModal

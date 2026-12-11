@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { ThemeDropdown } from "../components/common/ThemeDropdown";
-import { FullscreenToggle } from "../components/common/FullscreenToggle";
 import { Gauge, ArrowRight, Lock, Mail, User, ArrowLeft } from "lucide-react";
 
 export const RegisterPage: React.FC = () => {
@@ -73,12 +72,12 @@ export const RegisterPage: React.FC = () => {
   return (
     <div className="min-h-screen flex items-center justify-center bg-olive-50 dark:bg-slate-950 p-3 sm:p-4 transition-colors duration-200">
       {/* Background ambient glow */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute -top-40 -left-40 h-96 w-96 rounded-full bg-olive-400/20 dark:bg-emerald-500/10 blur-3xl" />
         <div className="absolute -bottom-40 -right-40 h-96 w-96 rounded-full bg-olive-500/15 dark:bg-cyan-500/10 blur-3xl" />
       </div>
 
-      <div className="relative w-full max-w-md rounded-3xl border border-olive-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/90 p-5 sm:p-8 shadow-2xl backdrop-blur-xl">
+      <main className="relative w-full max-w-md rounded-3xl border border-olive-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/90 p-5 sm:p-8 shadow-2xl backdrop-blur-xl">
         {/* Header navigation bar */}
         <div className="flex items-center justify-between mb-6">
           <Link
@@ -89,7 +88,6 @@ export const RegisterPage: React.FC = () => {
             <span>Back to LifeGauge</span>
           </Link>
           <div className="flex items-center gap-2 shrink-0">
-            <FullscreenToggle />
             <ThemeDropdown />
           </div>
         </div>
@@ -182,7 +180,7 @@ export const RegisterPage: React.FC = () => {
         <div className="mt-6 text-center text-[11px] text-olive-500 dark:text-slate-500 border-t border-olive-200 dark:border-slate-800/80 pt-4">
           Analytics-First Productivity Platform &bull; Data is strictly private
         </div>
-      </div>
+      </main>
     </div>
   );
 };

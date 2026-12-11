@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import { ThemeDropdown } from "./ThemeDropdown";
-import { FullscreenToggle } from "./FullscreenToggle";
 import { WeightsModal } from "./WeightsModal";
 import {
   Gauge,
@@ -70,8 +69,6 @@ export const Navbar: React.FC = () => {
 
           {/* Right side: Theme toggle, Weights, User, Logout */}
           <div className="flex items-center gap-1 sm:gap-2 shrink-0">
-            {/* Theme & Fullscreen controls */}
-            <FullscreenToggle />
             <ThemeDropdown />
 
             {/* Only show Weights/User/Logout when authenticated */}

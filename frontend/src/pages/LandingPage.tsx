@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { ThemeDropdown } from "../components/common/ThemeDropdown";
-import { FullscreenToggle } from "../components/common/FullscreenToggle";
+import { AppFooter } from "../components/common/AppFooter";
 import {
   Gauge,
   ArrowRight,
@@ -32,7 +32,6 @@ export const LandingPage: React.FC = () => {
           </Link>
 
           <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
-            <FullscreenToggle />
             <ThemeDropdown />
             <Link
               to="/login"
@@ -255,18 +254,7 @@ export const LandingPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="border-t border-olive-200 dark:border-slate-900 bg-olive-100/60 dark:bg-slate-950 py-8 text-center text-xs text-olive-600 dark:text-slate-400">
-        <div className="mx-auto max-w-7xl px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2 text-olive-800 dark:text-slate-300">
-            <Gauge className="h-4 w-4 text-olive-600 dark:text-emerald-400" />
-            <span className="font-semibold text-olive-900 dark:text-white">LifeGauge</span> &bull; Personal Analytics Cockpit
-          </div>
-          <div className="text-olive-600 dark:text-slate-400">
-            Deterministic calculations &bull; AI decision support &bull; Personal tracking indicator
-          </div>
-        </div>
-      </footer>
+      <AppFooter variant="landing" />
     </div>
   );
 };
