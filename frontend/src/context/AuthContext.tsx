@@ -10,6 +10,7 @@ interface AuthContextType {
   login: (email: string, password: string) => Promise<void>;
   register: (name: string, email: string, password: string) => Promise<void>;
   logout: () => void;
+  deleteAccount: () => Promise<void>;
   updateWeights: (weights: {
     weightTasks: number;
     weightFocus: number;
@@ -80,6 +81,16 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     window.location.href = "/login";
   };
 
+  const deleteAccount = async () => {
+    const res = await api.delete("/user/account");
+    if (res.data.success) {
+      authStorage.clear();
+      setToken(null);
+      setUser(null);
+      window.location.href = "/login";
+    }
+  };
+
   const updateWeights = async (weights: {
     weightTasks: number;
     weightFocus: number;
@@ -103,6 +114,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         login,
         register,
         logout,
+        deleteAccount,
         updateWeights,
       }}
     >

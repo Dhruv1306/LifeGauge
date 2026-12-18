@@ -316,3 +316,68 @@ export async function updateWeights(req: AuthenticatedRequest, res: Response): P
     user: updated,
   });
 }
+
+export async function deleteAccount(req: AuthenticatedRequest, res: Response): Promise<void> {
+  if (!req.user?.id) {
+    res.status(401).json({
+      success: false,
+      error: {
+        code: "AUTH_TOKEN_INVALID",
+        message: "Authentication required. Please sign in.",
+      },
+    });
+    return;
+  }
+
+  try {
+    const user = await prisma.user.findUnique({
+      where: { id: req.user.id },
+      select: {
+        id: true,
+        name: true,
+        email: true,
+        createdAt: true,
+      },
+    });
+
+    if (!user) {
+      res.status(404).json({
+        success: false,
+        error: {
+          code: "USER_NOT_FOUND",
+          message: "Your account could not be found.",
+        },
+      });
+      return;
+    }
+
+    // Archive minimal audit metadata and permanently remove the user (cascades all user data)
+    await prisma.$transaction(async (tx) => {
+      await tx.deletedUser.create({
+        data: {
+          name: user.name,
+          email: user.email,
+          accountCreatedAt: user.createdAt,
+        },
+      });
+
+      await tx.user.delete({
+        where: { id: user.id },
+      });
+    });
+
+    res.status(200).json({
+      success: true,
+      message: "Account deleted permanently.",
+    });
+  } catch (dbErr) {
+    console.error("[deleteAccount] Database error:", dbErr);
+    res.status(503).json({
+      success: false,
+      error: {
+        code: "DB_CONNECTION_ERROR",
+        message: "Unable to delete your account right now. Please try again later.",
+      },
+    });
+  }
+}

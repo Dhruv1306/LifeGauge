@@ -10,9 +10,12 @@ import { TodayTaskList, TaskItem } from "../components/tasks/TodayTaskList";
 import { TimeLoggerModal } from "../components/dashboard/TimeLoggerModal";
 import { TaskCreateModal } from "../components/tasks/TaskCreateModal";
 import { HabitCreateModal } from "../components/habits/HabitCreateModal";
-import { Calendar, RefreshCw, Plus, Clock, Flame } from "lucide-react";
+import { DeleteAccountModal } from "../components/common/DeleteAccountModal";
+import { useAuth } from "../context/AuthContext";
+import { Calendar, RefreshCw, Plus, Clock, Flame, AlertTriangle } from "lucide-react";
 
 export const DashboardPage: React.FC = () => {
+  const { deleteAccount } = useAuth();
   const [selectedDate, setSelectedDate] = useState(() =>
     new Date().toISOString().split("T")[0]
   );
@@ -25,6 +28,7 @@ export const DashboardPage: React.FC = () => {
   const [isTimeModalOpen, setIsTimeModalOpen] = useState(false);
   const [isTaskModalOpen, setIsTaskModalOpen] = useState(false);
   const [isHabitModalOpen, setIsHabitModalOpen] = useState(false);
+  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [refreshKey, setRefreshKey] = useState(0);
 
   const fetchDashboardData = useCallback(async () => {
@@ -123,6 +127,16 @@ export const DashboardPage: React.FC = () => {
               <Flame className="h-3.5 w-3.5" />
               <span>New Habit</span>
             </button>
+
+            <button
+              type="button"
+              onClick={() => setIsDeleteModalOpen(true)}
+              title="Delete Account"
+              aria-label="Delete Account"
+              className="flex items-center justify-center rounded-xl bg-rose-600/10 border border-rose-500/30 px-2.5 py-2 sm:py-1.5 text-rose-600 hover:bg-rose-600/20 dark:bg-rose-500/15 dark:border-rose-500/35 dark:text-rose-400 dark:hover:bg-rose-500/25 transition-colors shadow-sm active:scale-95"
+            >
+              <AlertTriangle className="h-4 w-4" />
+            </button>
           </div>
         </div>
 
@@ -175,6 +189,12 @@ export const DashboardPage: React.FC = () => {
         isOpen={isHabitModalOpen}
         onClose={() => setIsHabitModalOpen(false)}
         onCreated={triggerGlobalRefresh}
+      />
+
+      <DeleteAccountModal
+        isOpen={isDeleteModalOpen}
+        onClose={() => setIsDeleteModalOpen(false)}
+        onConfirm={deleteAccount}
       />
     </div>
   );

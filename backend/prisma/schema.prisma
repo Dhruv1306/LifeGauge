@@ -174,3 +174,15 @@ model MonthlyRewind {
   @@map("monthly_rewinds")
 }
 
+model DeletedUser {
+  id               String   @id @default(uuid())
+  name             String
+  email            String
+  accountCreatedAt DateTime
+  deletedAt        DateTime @default(now())
+
+  @@index([deletedAt])
+  @@map("deleted_users")
+}
+
+
